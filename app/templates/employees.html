@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}Employees - Employee Recognition Automation{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Employees</h1>
+    <a href="/employees/add" class="btn">Add employee</a>
+</div>
+
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+
+{% if employees %}
+<table class="employee-table">
+    <thead>
+        <tr>
+            <th></th>
+            <th>Name</th>
+            <th>Date of birth</th>
+            <th>Start date</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for employee in employees %}
+        <tr>
+            <td><img src="/uploads/employee_photos/{{ employee.photo_filename }}" alt="{{ employee.full_name }}" class="employee-thumb"></td>
+            <td>{{ employee.full_name }}</td>
+            <td>{{ employee.date_of_birth.strftime("%b %d, %Y") }}</td>
+            <td>{{ employee.start_date.strftime("%b %d, %Y") }}</td>
+            <td class="employee-actions">
+                <a href="/employees/{{ employee.id }}/edit">Edit</a>
+                <form method="post" action="/employees/{{ employee.id }}/generate/birthday">
+                    <button type="submit" class="link-button-blue">Generate birthday flyer</button>
+                </form>
+                <form method="post" action="/employees/{{ employee.id }}/generate/anniversary">
+                    <button type="submit" class="link-button-blue">Generate anniversary flyer</button>
+                </form>
+                <form method="post" action="/employees/{{ employee.id }}/delete" onsubmit="return confirm('Delete {{ employee.full_name }}?');">
+                    <button type="submit" class="link-button">Delete</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p class="muted">No employees yet. Add your first one above.</p>
+{% endif %}
+{% endblock %}

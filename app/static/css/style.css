@@ -1,0 +1,279 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    background: #f5f6f8;
+    color: #1f2430;
+}
+
+.site-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    background: #1f2430;
+}
+
+.site-header .brand {
+    color: #fff;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.site-header nav a {
+    color: #cfd4dc;
+    text-decoration: none;
+    margin-left: 1rem;
+}
+
+.site-header nav a:hover {
+    color: #fff;
+}
+
+.container {
+    max-width: 900px;
+    margin: 3rem auto;
+    padding: 2rem;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+.form {
+    display: flex;
+    flex-direction: column;
+}
+
+.form label {
+    margin-top: 0.75rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.form input {
+    margin-top: 0.25rem;
+    padding: 0.5rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1rem;
+}
+
+.form button {
+    margin-top: 1.5rem;
+    padding: 0.6rem;
+    background: #2f6fed;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.form button:hover {
+    background: #2559c7;
+}
+
+.error {
+    background: #fdecea;
+    color: #b3261e;
+    padding: 0.75rem;
+    border-radius: 4px;
+}
+
+.muted {
+    color: #6b7280;
+    font-size: 0.9rem;
+}
+
+.template-cards {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.template-card {
+    flex: 1 1 260px;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 1rem;
+}
+
+.template-card h3 {
+    margin-top: 0;
+}
+
+.template-thumb {
+    max-width: 100%;
+    max-height: 180px;
+    display: block;
+    border-radius: 4px;
+    border: 1px solid #e5e7eb;
+    margin-bottom: 0.5rem;
+}
+
+.design-gallery {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.design-card {
+    flex: 1 1 220px;
+    max-width: 260px;
+    border: 2px solid #e5e7eb;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #fff;
+}
+
+.design-card.selected {
+    border-color: #2f6fed;
+}
+
+.design-thumb {
+    width: 100%;
+    display: block;
+}
+
+.design-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.75rem;
+}
+
+.design-card-footer button {
+    padding: 0.4rem 0.8rem;
+    border: none;
+    border-radius: 4px;
+    background: #2f6fed;
+    color: #fff;
+    cursor: pointer;
+    font-size: 0.85rem;
+}
+
+.design-card.selected .design-card-footer button {
+    background: #16a34a;
+}
+
+.page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.btn {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    background: #2f6fed;
+    color: #fff;
+    border-radius: 4px;
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+
+.btn:hover {
+    background: #2559c7;
+}
+
+.employee-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+}
+
+.employee-table th {
+    text-align: left;
+    font-size: 0.85rem;
+    color: #6b7280;
+    border-bottom: 1px solid #e5e7eb;
+    padding: 0.5rem;
+}
+
+.employee-table td {
+    padding: 0.5rem;
+    border-bottom: 1px solid #f0f1f3;
+    vertical-align: middle;
+}
+
+.employee-thumb {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+}
+
+.employee-thumb-preview {
+    width: 120px;
+    height: 120px;
+    border-radius: 8px;
+    object-fit: cover;
+    display: block;
+    margin-top: 0.5rem;
+    border: 1px solid #e5e7eb;
+}
+
+.employee-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.link-button {
+    background: none;
+    border: none;
+    padding: 0;
+    color: #b3261e;
+    text-decoration: underline;
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+.link-button-blue {
+    background: none;
+    border: none;
+    padding: 0;
+    color: #2f6fed;
+    text-decoration: underline;
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+.flyer-grid {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    margin-top: 1rem;
+}
+
+.flyer-card {
+    flex: 1 1 220px;
+    max-width: 260px;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #fff;
+}
+
+.flyer-thumb {
+    width: 100%;
+    display: block;
+}
+
+.flyer-card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 0.75rem;
+}
+
+.flyer-card-body .btn {
+    margin-top: 0.5rem;
+    text-align: center;
+}

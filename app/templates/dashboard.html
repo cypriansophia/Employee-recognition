@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Employee Recognition Automation{% endblock %}
+
+{% block content %}
+<h1>Welcome, {{ supervisor.department_name }}</h1>
+<p>Logged in as {{ supervisor.email }}</p>
+
+<h2>Flyer templates</h2>
+<div class="template-cards">
+    {% for template_type in ["birthday", "anniversary"] %}
+    <div class="template-card">
+        <h3>{{ template_type|capitalize }}</h3>
+        {% set template = templates_by_type.get(template_type) %}
+        {% if template %}
+            <img src="/uploads/flyer_templates/{{ template.image_filename }}" alt="{{ template_type }} template" class="template-thumb">
+            <p>Selected {{ template.created_at.strftime("%Y-%m-%d") }}</p>
+        {% else %}
+            <p class="muted">No {{ template_type }} template chosen yet.</p>
+        {% endif %}
+        <a href="/templates/{{ template_type }}/gallery">
+            {% if template %}Change{% else %}Choose{% endif %} {{ template_type }} template
+        </a>
+    </div>
+    {% endfor %}
+</div>
+
+
+<div class="page-header">
+    <h2>Employees</h2>
+    <a href="/employees" class="btn">Manage employees</a>
+</div>
+<p class="muted">{{ employee_count }} employee{{ "s" if employee_count != 1 else "" }} in your department.</p>
+
+<div class="page-header">
+    <h2>Generated Flyers</h2>
+    <a href="/flyers" class="btn">View flyers</a>
+</div>
+<p class="muted">{{ flyer_count }} flyer{{ "s" if flyer_count != 1 else "" }} generated so far. Use "Generate" next to an employee on the employees page to create one now.</p>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}Register - Employee Recognition Automation{% endblock %}
+
+{% block content %}
+<h1>Register your department</h1>
+
+{% if error %}
+<p class="error">{{ error }}</p>
+{% endif %}
+
+<form method="post" action="/register" class="form">
+    <label for="department_name">Department name</label>
+    <input type="text" id="department_name" name="department_name" placeholder="e.g. Accounting" required>
+
+    <label for="email">Email</label>
+    <input type="email" id="email" name="email" required>
+
+    <label for="password">Password</label>
+    <input type="password" id="password" name="password" minlength="8" required>
+
+    <button type="submit">Create account</button>
+</form>
+
+<p>Already have an account? <a href="/login">Log in</a></p>
+{% endblock %}

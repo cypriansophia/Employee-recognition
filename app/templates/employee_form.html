@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}{% if employee %}Edit{% else %}Add{% endif %} Employee - Employee Recognition Automation{% endblock %}
+
+{% block content %}
+<h1>{% if employee %}Edit{% else %}Add{% endif %} employee</h1>
+
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+
+<form method="post" action="{{ action }}" enctype="multipart/form-data" class="form">
+    <label for="full_name">Full name</label>
+    <input type="text" id="full_name" name="full_name" value="{{ employee.full_name if employee else '' }}" required>
+
+    <label for="date_of_birth">Date of birth</label>
+    <input type="date" id="date_of_birth" name="date_of_birth" value="{{ employee.date_of_birth if employee else '' }}" required>
+
+    <label for="start_date">Employment start date</label>
+    <input type="date" id="start_date" name="start_date" value="{{ employee.start_date if employee else '' }}" required>
+
+    <label for="photo">Photo{% if employee %} (leave blank to keep current photo){% endif %}</label>
+    {% if employee %}
+    <img src="/uploads/employee_photos/{{ employee.photo_filename }}" alt="{{ employee.full_name }}" class="employee-thumb-preview">
+    {% endif %}
+    <input type="file" id="photo" name="photo" accept="image/png, image/jpeg, image/webp" {% if not employee %}required{% endif %}>
+
+    <button type="submit">{% if employee %}Save changes{% else %}Add employee{% endif %}</button>
+</form>
+
+<p><a href="/employees">Back to employee list</a></p>
+{% endblock %}

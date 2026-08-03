@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}Generated Flyers - Employee Recognition Automation{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Generated Flyers</h1>
+    <a href="/employees" class="btn">Back to employees</a>
+</div>
+
+{% if flyers %}
+<div class="flyer-grid">
+    {% for flyer in flyers %}
+    <div class="flyer-card">
+        <img src="/uploads/generated_flyers/{{ flyer.image_filename }}" alt="{{ flyer.employee.full_name }} {{ flyer.flyer_type }} flyer" class="flyer-thumb">
+        <div class="flyer-card-body">
+            <strong>{{ flyer.employee.full_name }}</strong>
+            <span class="muted">
+                {{ flyer.flyer_type|capitalize }}{% if flyer.years is not none %} &middot; {{ flyer.years }} year{{ "s" if flyer.years != 1 else "" }}{% endif %}
+            </span>
+            <span class="muted">{{ flyer.generated_at.strftime("%Y-%m-%d %H:%M") }}</span>
+            <a href="/uploads/generated_flyers/{{ flyer.image_filename }}" download class="btn">Download</a>
+            <form method="post" action="/flyers/{{ flyer.id }}/delete" onsubmit="return confirm('Delete this flyer?');">
+                <button type="submit" class="link-button">Delete</button>
+            </form>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<p class="muted">No flyers generated yet. Go to the employees page and click "Generate" next to someone.</p>
+{% endif %}
+{% endblock %}

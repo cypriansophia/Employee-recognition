@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}Choose {{ template_type|capitalize }} Template{% endblock %}
+
+{% block content %}
+<h1>Choose a {{ template_type }} flyer design</h1>
+<p class="muted">
+    Pick one of the built-in designs below. The highlighted boxes show
+    where the employee's photo{% if template_type == "anniversary" %}, name, and years{% else %} and name{% endif %}
+    will be placed. You can change your choice anytime.
+</p>
+
+<div class="design-gallery">
+    {% for design in designs %}
+    <form method="post" action="/templates/{{ template_type }}/select" class="design-card {% if design.key == current_design_key %}selected{% endif %}">
+        <img src="{{ design.preview_image_url }}" alt="{{ design.label }}" class="design-thumb">
+        <div class="design-card-footer">
+            <span>{{ design.label }}</span>
+            <input type="hidden" name="design_key" value="{{ design.key }}">
+            <button type="submit">
+                {% if design.key == current_design_key %}Selected{% else %}Use this design{% endif %}
+            </button>
+        </div>
+    </form>
+    {% endfor %}
+</div>
+{% endblock %}
